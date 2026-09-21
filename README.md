@@ -1,8 +1,12 @@
 # claude-statusline
 
-A compact status line for [Claude Code](https://claude.com/claude-code): model, effort level, and context-window usage.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Shell: bash](https://img.shields.io/badge/shell-bash-4EAA25?logo=gnubash&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-status%20line-D97757)
 
-![screenshot](screenshot.png)
+A custom **status line for [Claude Code](https://claude.com/claude-code)**, Anthropic's CLI. It shows which model you're on, its effort level, and how full the context window is, colored so you can tell at a glance when you're close to the limit.
+
+![Claude Code status line showing model, effort level, and context usage](screenshot.png)
 
 ```
 Opus 5 · high · 0% 0/1000k
@@ -20,6 +24,20 @@ The colors are mid-tone 256-color codes, so they stay readable on both light and
 - [`jq`](https://jqlang.org/) (`brew install jq` / `apt install jq`)
 
 ## Install
+
+### Quick install
+
+This downloads the script and adds the `statusLine` entry to `~/.claude/settings.json`, keeping all your other settings:
+
+```sh
+mkdir -p ~/.claude && \
+curl -fsSL -o ~/.claude/statusline.sh https://raw.githubusercontent.com/fireseasonnow/claude-statusline/main/statusline.sh && \
+chmod +x ~/.claude/statusline.sh && \
+f=~/.claude/settings.json; [ -s "$f" ] || echo '{}' > "$f"; \
+jq '.statusLine = {"type":"command","command":"~/.claude/statusline.sh","padding":0}' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+```
+
+### Manual install
 
 ```sh
 curl -o ~/.claude/statusline.sh https://raw.githubusercontent.com/fireseasonnow/claude-statusline/main/statusline.sh
