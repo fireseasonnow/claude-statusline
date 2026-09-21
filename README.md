@@ -9,7 +9,7 @@ A custom **status line for [Claude Code](https://claude.com/claude-code)**, Anth
 ![Claude Code status line showing model, effort level, and context usage](screenshot.png)
 
 ```
-Opus 5 · high · 0% 0/1000k
+Opus 5 · high · 5% 53k/1000k
 ```
 
 - **Model** in blue
