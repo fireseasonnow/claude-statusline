@@ -8,9 +8,7 @@ A custom **status line for [Claude Code](https://claude.com/claude-code)**, Anth
 
 ![Claude Code status line showing model, effort level, and context usage](screenshot.png)
 
-```
-Opus 5 · high · 5% 53k/1000k
-```
+![Status line at 23%, 64%, and 88% context used, in green, orange, and red](states.png)
 
 - **Model** in blue
 - **Effort level** in plum (hidden for models without effort support)
