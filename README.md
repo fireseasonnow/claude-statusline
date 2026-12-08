@@ -62,6 +62,12 @@ The status line updates on the next message in Claude Code.
 echo '{"model":{"display_name":"Opus 5"},"effort":{"level":"high"},"context_window":{"used_percentage":42,"total_input_tokens":420000,"context_window_size":1000000}}' | ~/.claude/statusline.sh; echo
 ```
 
+To run the test suite from a clone:
+
+```sh
+./test.sh
+```
+
 ## License
 
 MIT
