@@ -28,17 +28,22 @@ The colors are mid-tone 256-color codes, so they stay readable on both light and
 This downloads the script and adds the `statusLine` entry to `~/.claude/settings.json`, keeping all your other settings:
 
 ```sh
-mkdir -p ~/.claude && \
-curl -fsSL -o ~/.claude/statusline.sh https://raw.githubusercontent.com/fireseasonnow/claude-statusline/main/statusline.sh && \
-chmod +x ~/.claude/statusline.sh && \
-f=~/.claude/settings.json; [ -s "$f" ] || echo '{}' > "$f"; \
-jq '.statusLine = {"type":"command","command":"~/.claude/statusline.sh","padding":0}' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+url=https://raw.githubusercontent.com/fireseasonnow/claude-statusline/main/statusline.sh
+f=~/.claude/settings.json
+mkdir -p ~/.claude &&
+  curl -fsSL -o ~/.claude/statusline.sh "$url" &&
+  chmod +x ~/.claude/statusline.sh &&
+  { [ -s "$f" ] || echo '{}' > "$f"; } &&
+  jq '.statusLine = {type: "command", command: "~/.claude/statusline.sh", padding: 0}' \
+    "$f" > "$f.tmp" &&
+  mv "$f.tmp" "$f"
 ```
 
 ### Manual install
 
 ```sh
-curl -o ~/.claude/statusline.sh https://raw.githubusercontent.com/fireseasonnow/claude-statusline/main/statusline.sh
+curl -fsSL -o ~/.claude/statusline.sh \
+  https://raw.githubusercontent.com/fireseasonnow/claude-statusline/main/statusline.sh
 chmod +x ~/.claude/statusline.sh
 ```
 
@@ -59,7 +64,10 @@ The status line updates on the next message in Claude Code.
 ## Test it
 
 ```sh
-echo '{"model":{"display_name":"Opus 5"},"effort":{"level":"high"},"context_window":{"used_percentage":42,"total_input_tokens":420000,"context_window_size":1000000}}' | ~/.claude/statusline.sh; echo
+~/.claude/statusline.sh <<'EOF'; echo
+{"model": {"display_name": "Opus 5"}, "effort": {"level": "high"},
+ "context_window": {"total_input_tokens": 420000, "context_window_size": 1000000}}
+EOF
 ```
 
 To run the test suite from a clone:
